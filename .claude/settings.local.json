@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json\")",
+      "Bash(npm info:*)",
+      "Bash(gh api:*)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/zed-industries/codex-acp/main/README.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/openai/codex/main/codex-cli/README.md\")",
+      "Bash(curl -s \"https://raw.githubusercontent.com/openai/codex/main/README.md\")",
+      "Bash(find /c/Users/user/Documents/CodingProjects/acp-chat-plugin/src -type f \\\\\\(-name *.kt -o -name *.java \\\\\\))",
+      "Bash(grep -E \"\\\\.\\(kt|ts|tsx|js|jsx|json\\)$\")",
+      "Bash(jar tf:*)",
+      "Bash(unzip -l acp-jvm-0.16.6-sources.jar)",
+      "Bash(xargs grep:*)",
+      "Bash(find C:UsersuserDocumentsCodingProjectsacp-chat-plugin -type f -name *.kt -o -name *.xml -o -name *.json -o -name *.yaml)",
+      "Bash(curl -s \"https://api.github.com/repos/sst/opencode\")",
+      "Bash(curl -sL \"https://api.github.com/repos/sst/opencode\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d.get\\(''''full_name'''',''''?''''\\), d.get\\(''''default_branch'''',''''?''''\\), d.get\\(''''description'''',''''?''''\\)\\)\")",
+      "Bash(curl -sL \"https://api.github.com/repos/anomalyco/opencode\")",
+      "Bash(curl -sL \"https://api.github.com/search/code?q=todo+tool+repo:anomalyco/opencode\")",
+      "Bash(curl -sL \"https://api.github.com/repos/anomalyco/opencode/git/trees/dev?recursive=1\")",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/tool/todo.ts\")",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/tool/todowrite.txt\")",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/session/todo.ts\")",
+      "Bash(curl -s \"https://api.github.com/repos/sst/opencode/contents/packages/opencode/src/tool\")",
+      "Bash(curl -sL \"https://api.github.com/repositories/975734319/contents/packages/opencode/src/tool\")",
+      "Bash(curl -sL \"https://api.github.com/repos/sst/opencode/contents/packages/opencode/src/session\" --max-redirs 5)",
+      "Bash(python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); [print\\(f[''''name'''']\\) for f in data]\")",
+      "Bash(node -e \"const d=require\\(''''fs''''\\).readFileSync\\(''''/dev/stdin'''',''''utf8''''\\); JSON.parse\\(d\\).forEach\\(f=>console.log\\(f.name\\)\\)\")",
+      "Bash(curl -sL \"https://api.github.com/repositories/975734319/contents/packages/opencode/src/tool\" -o /tmp/tool_list.json)",
+      "Bash(node -e \"const d=require\\(''fs''\\).readFileSync\\(''/tmp/tool_list.json'',''utf8''\\); JSON.parse\\(d\\).forEach\\(f=>console.log\\(f.name\\)\\)\")",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/tool/todowrite.ts\")",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/tool/todoread.ts\")",
+      "Bash(curl -sL \"https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/tool/todoread.txt\")",
+      "Bash(curl -sL \"https://api.github.com/repositories/975734319/contents/packages/opencode/src/tool\" -o \"C:/Users/user/AppData/Local/Temp/tool_list.json\")",
+      "Bash(node -e \"const d=require\\(''fs''\\).readFileSync\\(''C:/Users/user/AppData/Local/Temp/tool_list.json'',''utf8''\\); JSON.parse\\(d\\).forEach\\(f=>console.log\\(f.name\\)\\)\")"
+    ]
+  }
+}

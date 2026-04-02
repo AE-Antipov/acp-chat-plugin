@@ -1,0 +1,56 @@
+<idea-plugin>
+    <id>com.acpchat.acp-chat-plugin</id>
+    <name>ACP Chat</name>
+    <version>0.1.0</version>
+    <vendor>ACP Chat Contributors</vendor>
+
+    <description><![CDATA[
+        <p>AI Chat plugin for JetBrains IDEs that connects to local coding agents via the
+        <b>Agent Client Protocol (ACP)</b>.</p>
+        <p>Supports any ACP-compatible agent including OpenCode, Claude Code, Gemini CLI, and Goose.</p>
+        <ul>
+            <li>Right sidebar chat panel with streaming responses</li>
+            <li>Connect/disconnect agents from the toolbar</li>
+            <li>Session management with history</li>
+            <li>File attachment for project context</li>
+            <li>Agent switching within the input area</li>
+            <li>Full ACP protocol support (JSON-RPC over stdio)</li>
+        </ul>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <p><b>0.1.0</b> - Initial MVP release</p>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends optional="true" config-file="java-features.xml">com.intellij.modules.java</depends>
+    <depends optional="true" config-file="git-features.xml">Git4Idea</depends>
+    <depends optional="true" config-file="terminal-features.xml">org.jetbrains.plugins.terminal</depends>
+
+    <extensionPoints>
+        <extensionPoint qualifiedName="com.acpchat.acp-chat-plugin.mentionTargetResolver"
+                        interface="com.yourplugin.acp.bridge.MentionTargetResolver"
+                        dynamic="true"/>
+        <extensionPoint qualifiedName="com.acpchat.acp-chat-plugin.gitBranchProvider"
+                        interface="com.yourplugin.acp.bridge.GitBranchProvider"
+                        dynamic="true"/>
+        <extensionPoint qualifiedName="com.acpchat.acp-chat-plugin.terminalLauncher"
+                        interface="com.yourplugin.acp.session.TerminalLauncher"
+                        dynamic="true"/>
+    </extensionPoints>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="ACP Agent"
+                    anchor="right"
+                    factoryClass="com.yourplugin.acp.ui.AcpToolWindowFactory"
+                    icon="/icons/acp-chat.svg"/>
+        <applicationConfigurable
+                    parentId="tools"
+                    instance="com.yourplugin.acp.ui.AcpAgentsConfigurable"
+                    id="acpChat.agents"
+                    displayName="ACP Chat Agents"/>
+        ${debugToolWindowXml}
+        <applicationService
+                    serviceImplementation="com.yourplugin.acp.AcpPluginService"/>
+    </extensions>
+</idea-plugin>

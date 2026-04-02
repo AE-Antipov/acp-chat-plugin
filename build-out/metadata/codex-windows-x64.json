@@ -1,0 +1,12 @@
+﻿{
+    "agentId":  "codex-acp",
+    "version":  "0.10.0",
+    "os":  "windows",
+    "arch":  "x64",
+    "archiveResource":  "agents/codex-acp-0.10.0-windows-x64.zip",
+    "executablePath":  "codex-acp.exe",
+    "args":  [
+
+             ],
+    "sha256":  "a1988d7570bb5c86c841c750235eb43576108d9e9c095a20d356eb85f9231ac5"
+}

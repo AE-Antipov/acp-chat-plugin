@@ -1,0 +1,5 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.acpchat.acp-chat-plugin">
+        <terminalLauncher implementation="com.yourplugin.acp.session.IdeTerminalLauncher"/>
+    </extensions>
+</idea-plugin>

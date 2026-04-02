@@ -1,0 +1,5 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.acpchat.acp-chat-plugin">
+        <mentionTargetResolver implementation="com.yourplugin.acp.bridge.java.JavaClassMentionResolver"/>
+    </extensions>
+</idea-plugin>

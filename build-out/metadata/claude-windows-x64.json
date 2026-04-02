@@ -1,0 +1,12 @@
+﻿{
+    "agentId":  "claude-acp",
+    "version":  "0.24.2",
+    "os":  "windows",
+    "arch":  "x64",
+    "archiveResource":  "agents/claude-acp-0.24.2-windows-x64.zip",
+    "executablePath":  "claude-acp.exe",
+    "args":  [
+
+             ],
+    "sha256":  "59f6f296ebf2ac6677fc77519c0e7e33796bbe4952eb6a3dfb2b32863908a2f5"
+}

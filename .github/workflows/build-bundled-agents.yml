@@ -1,0 +1,134 @@
+name: Build Bundled Agents
+
+on:
+  workflow_dispatch:
+    inputs:
+      claude_version:
+        description: "Claude ACP git tag or version"
+        required: true
+        default: "v0.24.2"
+      codex_version:
+        description: "Codex ACP git tag or version"
+        required: true
+        default: "v0.10.0"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            os: windows
+            arch: x64
+            claude_pkg_target: node22-win-x64
+            artifact_suffix: windows-x64
+          - runner: macos-13
+            os: macos
+            arch: x64
+            claude_pkg_target: node22-macos-x64
+            artifact_suffix: macos-x64
+          - runner: macos-14
+            os: macos
+            arch: aarch64
+            claude_pkg_target: node22-macos-arm64
+            artifact_suffix: macos-aarch64
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Claude ACP standalone
+        shell: pwsh
+        run: |
+          git clone --depth 1 --branch "${{ inputs.claude_version }}" https://github.com/agentclientprotocol/claude-agent-acp.git .work/claude-agent-acp
+          Push-Location .work/claude-agent-acp
+          cmd /c npm ci
+          cmd /c npm run build
+          cmd /c npm install --no-save @yao-pkg/pkg
+          if ("${{ matrix.os }}" -eq "windows") {
+            .\node_modules\.bin\pkg.cmd package.json --targets "${{ matrix.claude_pkg_target }}" --output "..\..\build-out\claude-acp.exe"
+          } else {
+            ./node_modules/.bin/pkg package.json --targets "${{ matrix.claude_pkg_target }}" --output "../../build-out/claude-acp"
+          }
+          Pop-Location
+
+      - name: Build Codex ACP standalone
+        shell: pwsh
+        run: |
+          git clone --depth 1 --branch "${{ inputs.codex_version }}" https://github.com/zed-industries/codex-acp.git .work/codex-acp
+          Push-Location .work/codex-acp
+          cargo build --release --locked
+          if ("${{ matrix.os }}" -eq "windows") {
+            Copy-Item target\release\codex-acp.exe ..\..\build-out\codex-acp.exe -Force
+          } else {
+            Copy-Item target/release/codex-acp ../../build-out/codex-acp -Force
+          }
+          Pop-Location
+
+      - name: Package binaries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path bundled-agents | Out-Null
+          New-Item -ItemType Directory -Force -Path build-out\metadata | Out-Null
+
+          $claudeSource = if ("${{ matrix.os }}" -eq "windows") { "build-out\claude-acp.exe" } else { "build-out/claude-acp" }
+          $codexSource = if ("${{ matrix.os }}" -eq "windows") { "build-out\codex-acp.exe" } else { "build-out/codex-acp" }
+
+          .\scripts\package-bundled-agent.ps1 `
+            -AgentId "claude-acp" `
+            -Version "${{ inputs.claude_version }}".TrimStart("v") `
+            -Os "${{ matrix.os }}" `
+            -Arch "${{ matrix.arch }}" `
+            -SourceBinary $claudeSource `
+            -OutputDir "bundled-agents" | Out-File -FilePath "build-out/metadata/claude-${{ matrix.artifact_suffix }}.json" -Encoding utf8
+
+          .\scripts\package-bundled-agent.ps1 `
+            -AgentId "codex-acp" `
+            -Version "${{ inputs.codex_version }}".TrimStart("v") `
+            -Os "${{ matrix.os }}" `
+            -Arch "${{ matrix.arch }}" `
+            -SourceBinary $codexSource `
+            -OutputDir "bundled-agents" | Out-File -FilePath "build-out/metadata/codex-${{ matrix.artifact_suffix }}.json" -Encoding utf8
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundled-agents-${{ matrix.artifact_suffix }}
+          path: |
+            bundled-agents/*.zip
+            build-out/metadata/*.json
+
+  manifest:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: downloaded-artifacts
+          pattern: bundled-agents-*
+          merge-multiple: true
+
+      - name: Assemble manifest and payloads
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path bundled-agents | Out-Null
+          Copy-Item downloaded-artifacts/*.zip bundled-agents/ -Force
+          .\scripts\write-bundled-manifest.ps1 -MetadataDir "downloaded-artifacts" -ManifestPath "bundled-agents/manifest.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundled-agents-release
+          path: |
+            bundled-agents/manifest.json
+            bundled-agents/*.zip

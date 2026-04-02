@@ -1,0 +1,5 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.acpchat.acp-chat-plugin">
+        <gitBranchProvider implementation="com.yourplugin.acp.bridge.git.Git4IdeaBranchProvider"/>
+    </extensions>
+</idea-plugin>
